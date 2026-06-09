@@ -1,4 +1,3 @@
-// File: JavaExpress.java
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
@@ -7,7 +6,6 @@ public class JavaExpress {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        // MERAKIT SISTEM (Dependency Injection)
         KeretaPenyimpanan gudangData = new MemoriKeretaPenyimpanan();
         ReservasiService service = new ReservasiService(gudangData);
         
@@ -29,7 +27,7 @@ public class JavaExpress {
                     switch (pilihan) {
                         case 1:
                             System.out.println("\n--- JADWAL KERETA API JAVA EXPRESS ---");
-                            // UI yang bertanggung jawab mencetak data
+                            
                             List<KeretaApi> jadwal = gudangData.ambilSemuaKereta();
                             for (KeretaApi k : jadwal) {
                                 System.out.println("Kode: " + k.getKode() + " | Nama: " + k.getNama() + 
@@ -47,7 +45,7 @@ public class JavaExpress {
                             int jumlah = scanner.nextInt();
                             scanner.nextLine(); 
 
-                            // Kirim ke Service untuk divalidasi
+                        
                             service.pesanTiket(kode, nik, nama, jumlah);
                             System.out.println("\n[INFO] Pemesanan tiket untuk " + nama + " berhasil!");
                             break;
